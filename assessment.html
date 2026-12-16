@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assessment | MindScore AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar">
+  <a href="index.html" class="logo">Mind<span>Score</span> AI</a>
+  <a href="index.html" class="back">← Home</a>
+</header>
+
+<main class="assessment">
+  <div class="assessment-intro">
+    <p class="eyebrow">MENTAL HEALTH SCORE PREDICTOR</p>
+    <h1>Tell us about your current well-being</h1>
+    <p>These questions are demo inputs. Later, they will be connected to the trained machine-learning model.</p>
+  </div>
+
+  <form id="assessmentForm" class="form-card">
+    <div class="progress"><div></div></div>
+
+    <label>Age</label>
+    <input type="number" name="age" min="13" max="100" placeholder="Enter age" required>
+
+    <label>Academic pressure</label>
+    <select name="academic" required>
+      <option value="">Select level</option><option value="0">Low</option><option value="1">Moderate</option><option value="2">High</option>
+    </select>
+
+    <label>Average study/work hours per day</label>
+    <input type="number" name="study" min="0" max="24" step="0.5" placeholder="e.g. 5" required>
+
+    <label>Sleep quality</label>
+    <select name="sleep" required>
+      <option value="">Select quality</option><option value="0">Good</option><option value="1">Average</option><option value="2">Poor</option>
+    </select>
+
+    <label>Physical activity</label>
+    <select name="activity" required>
+      <option value="">Select level</option><option value="0">Regular</option><option value="1">Occasional</option><option value="2">Very little</option>
+    </select>
+
+    <label>Social interaction</label>
+    <select name="social" required>
+      <option value="">Select level</option><option value="0">Good</option><option value="1">Moderate</option><option value="2">Low</option>
+    </select>
+
+    <label>Current stress level</label>
+    <select name="stress" required>
+      <option value="">Select level</option><option value="0">Low</option><option value="1">Moderate</option><option value="2">High</option>
+    </select>
+
+    <label>Study/work satisfaction</label>
+    <select name="satisfaction" required>
+      <option value="">Select level</option><option value="0">Satisfied</option><option value="1">Neutral</option><option value="2">Dissatisfied</option>
+    </select>
+
+    <label>How would you describe your recent mood?</label>
+    <select name="mood" required>
+      <option value="">Select</option><option value="0">Positive</option><option value="1">Mixed</option><option value="2">Low</option>
+    </select>
+
+    <button type="submit" class="primary-btn full">Predict Mental Health Score →</button>
+    <p class="note">The current result is a frontend demonstration. The real trained ML model will replace this calculation later.</p>
+  </form>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

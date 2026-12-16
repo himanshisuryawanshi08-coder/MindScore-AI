@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prediction Result | MindScore AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar">
+  <a href="index.html" class="logo">Mind<span>Score</span> AI</a>
+  <a href="index.html" class="back">← Home</a>
+</header>
+
+<main class="result">
+  <div class="assessment-intro">
+    <p class="eyebrow">PREDICTION COMPLETE</p>
+    <h1>Your predicted mental health score</h1>
+    <p>This score is an educational model output and should not be treated as a clinical diagnosis.</p>
+  </div>
+
+  <section class="result-grid">
+    <div class="big-score">
+      <span>Predicted Score</span>
+      <strong id="score">--</strong>
+      <small>/ 100</small>
+      <div id="category" class="category">Calculating...</div>
+    </div>
+    <div class="factors">
+      <h2>Input factors</h2>
+      <div id="factorList"></div>
+    </div>
+  </section>
+
+ 
+
+<section class="factors" style="margin-top:24px;">
+  <h2>Your Assessment Factors</h2>
+
+  <p style="color:#778196; margin-bottom:20px;">
+    This chart displays your questionnaire responses.
+    It does not represent medical risk percentages.
+  </p>
+
+  <div style="position:relative; height:350px;">
+    <canvas id="assessmentChart"></canvas>
+  </div>
+</section>
+
+  <div class="actions center">
+  <a href="assessment.html" class="secondary-btn">
+    New Assessment
+  </a>
+
+  <a href="recommendations.html" class="primary-btn">
+    View Recommendations →
+  </a>
+
+  <a href="dashboard.html" class="secondary-btn">
+    View Dashboard
+  </a>
+</div>
+
+
+  <div class="notice"><b>Important:</b> A predicted score is not a diagnosis. If you are concerned about your mental health, consider speaking with a trusted adult or qualified mental-health professional.</div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const canvas = document.getElementById("assessmentChart");
+  if (!canvas) return;
+
+  const assessment = JSON.parse(
+    localStorage.getItem("mentalHealthLatest") || "null"
+  );
+
+  if (!assessment || !assessment.answers) {
+    canvas.replaceWith(
+      document.createTextNode(
+        "Complete a new assessment to view your factors."
+      )
+    );
+    return;
+  }
+
+  if (typeof Chart === "undefined") {
+    canvas.replaceWith(
+      document.createTextNode(
+        "Chart unavailable. Check your internet connection."
+      )
+    );
+    return;
+  }
+
+  const answers = assessment.answers;
+
+  const labels = [
+    "Academic Pressure",
+    "Sleep Difficulty",
+    "Low Activity",
+    "Low Social Interaction",
+    "Stress",
+    "Dissatisfaction",
+    "Low Mood"
+  ];
+
+  const values = [
+    answers.academic,
+    answers.sleep,
+    answers.activity,
+    answers.social,
+    answers.stress,
+    answers.satisfaction,
+    answers.mood
+  ].map(value => Number(value) * 50);
+
+  new Chart(canvas, {
+    type: "bar",
+    data: {
+      labels: labels,
+      datasets: [{
+        label: "Questionnaire Indicator (%)",
+        data: values,
+        backgroundColor: "#655df5",
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: {
+          min: 0,
+          max: 100,
+          title: {
+            display: true,
+            text: "Response Level (%)"
+          }
+        }
+      }
+    }
+  });
+});
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const canvas = document.getElementById("assessmentChart");
+
+  if (!canvas) return;
+
+  const assessment = JSON.parse(
+    localStorage.getItem("mentalHealthLatest") || "null"
+  );
+
+  if (!assessment || !assessment.answers) {
+    canvas.replaceWith(
+      document.createTextNode(
+        "Complete a new assessment to view your graph."
+      )
+    );
+    return;
+  }
+
+  if (typeof Chart === "undefined") {
+    canvas.replaceWith(
+      document.createTextNode("Chart unavailable. Check your internet connection.")
+    );
+    return;
+  }
+
+  const answers = assessment.answers;
+
+  const labels = [
+    "Academic Pressure",
+    "Sleep Quality",
+    "Physical Activity",
+    "Social Interaction",
+    "Stress Level",
+    "Satisfaction",
+    "Mood"
+  ];
+
+  const values = [
+    answers.academic,
+    answers.sleep,
+    answers.activity,
+    answers.social,
+    answers.stress,
+    answers.satisfaction,
+    answers.mood
+  ].map(value => Number(value) * 50);
+
+  new Chart(canvas, {
+    type: "bar",
+    data: {
+      labels: labels,
+      datasets: [{
+        label: "Selected response level (0–100)",
+        data: values,
+        backgroundColor: "#655df5",
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: {
+          min: 0,
+          max: 100,
+          ticks: {
+            stepSize: 50
+          },
+          title: {
+            display: true,
+            text: "Questionnaire response level"
+          }
+        }
+      }
+    }
+  });
+});
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wellness Recommendations | MindScore AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="logo">
+    Mind<span>Score</span> AI
+  </a>
+  <a href="result.html" class="back">← Back to Result</a>
+</header>
+
+<main class="result">
+
+  <div class="assessment-intro">
+    <p class="eyebrow">PERSONALIZED WELLNESS GUIDANCE</p>
+    <h1>Your Wellness Recommendations</h1>
+    <p>
+      Explore healthy habits and things to avoid
+      based on your assessment responses.
+    </p>
+  </div>
+
+  <!-- Recommendations Section -->
+  <section class="result-grid">
+
+    <div class="factors">
+      <h2>✅ What You Should Do</h2>
+      <div id="doList">
+        <p>Loading recommendations...</p>
+      </div>
+    </div>
+
+    <div class="factors">
+      <h2>❌ What You Should Avoid</h2>
+      <div id="avoidList">
+        <p>Loading recommendations...</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Wellness Factors Graph -->
+  <section class="factors" style="margin-top: 24px;">
+    <h2>Your Wellness Factors</h2>
+    <p>
+      This graph displays your questionnaire response levels
+      for different wellness factors.
+    </p>
+
+    <div style="position: relative; height: 350px; width: 100%;">
+      <canvas id="recommendationChart"></canvas>
+    </div>
+  </section>
+
+  <!-- Navigation Buttons -->
+  <div class="actions center">
+    <a href="result.html" class="secondary-btn">
+      Back to Result
+    </a>
+
+    <a href="assessment.html" class="primary-btn">
+      Take New Assessment
+    </a>
+  </div>
+
+  <!-- Important Notice -->
+  <div class="notice">
+    <b>Important:</b>
+    These recommendations are general wellness suggestions
+    based on questionnaire responses. They are not a medical
+    diagnosis or a substitute for professional care.
+  </div>
+
+</main>
+
+<!-- Chart.js Library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Recommendations JavaScript -->
+<script src="recommendations.js"></script>
+
+</body>
+</html>

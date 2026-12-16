@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Model Insights | MindScore AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="logo">
+    Mind<span>Score</span> AI
+  </a>
+  <a href="index.html" class="back">← Home</a>
+</header>
+
+<main class="dashboard">
+
+  <div class="assessment-intro">
+    <p class="eyebrow">MACHINE LEARNING ANALYSIS</p>
+    <h1>Model Insights & Performance</h1>
+    <p>
+      Explore the datasets, machine-learning algorithms,
+      and evaluation methods used in this project.
+    </p>
+  </div>
+
+  <section class="history">
+    <h2>Dataset Information</h2>
+    <p><b>Dataset:</b> Anxiety and Depression Dataset</p>
+    <p><b>Total Records:</b> 1,200</p>
+    <p><b>Total Columns:</b> 21</p>
+    <p><b>Target Variable:</b> Depression_Score</p>
+  </section>
+
+  <section class="history" style="margin-top:24px;">
+    <h2>Machine Learning Algorithms</h2>
+    <p>Random Forest Regressor</p>
+    <p>Support Vector Regressor (SVR)</p>
+    <p>Gradient Boosting Regressor</p>
+    <p>Extra Trees Regressor</p>
+  </section>
+
+  <section class="history" style="margin-top:24px;">
+    <h2>Model Evaluation Metrics</h2>
+    <p><b>MAE:</b> Mean Absolute Error</p>
+    <p><b>RMSE:</b> Root Mean Squared Error</p>
+    <p><b>R² Score:</b> Coefficient of Determination</p>
+    <p class="note">
+      Evaluation metrics help measure prediction error
+      and model performance on held-out data.
+    </p>
+  </section>
+
+<section class="history" style="margin-top:24px;">
+  <h2>Model Performance Comparison</h2>
+
+  <p style="margin-bottom:18px;">
+    Experimental results using the Anxiety and
+    Depression Dataset.
+  </p>
+
+  <div style="overflow-x:auto;">
+    <table style="width:100%; border-collapse:collapse;">
+      <thead>
+        <tr style="background:#eeedff;">
+          <th style="padding:14px;">Algorithm</th>
+          <th style="padding:14px;">MAE</th>
+          <th style="padding:14px;">R² Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:14px;">Random Forest</td>
+          <td style="padding:14px;">4.561</td>
+          <td style="padding:14px;">-0.001</td>
+        </tr>
+        <tr>
+          <td style="padding:14px;">Extra Trees</td>
+          <td style="padding:14px;">Not recorded</td>
+          <td style="padding:14px;">-0.110</td>
+        </tr>
+        <tr>
+          <td style="padding:14px;">Gradient Boosting</td>
+          <td style="padding:14px;">Not recorded</td>
+          <td style="padding:14px;">-0.047</td>
+        </tr>
+        <tr>
+          <td style="padding:14px;">SVR</td>
+          <td style="padding:14px;">Not recorded</td>
+          <td style="padding:14px;">-0.043</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="note">
+    Negative R² values indicate that these models
+    did not outperform a simple mean-value baseline
+    on the evaluated test data.
+  </p>
+</section>
+
+
+  <section class="history" style="margin-top:24px;">
+    <h2>Project Limitations</h2>
+    <p>
+      This project is intended for educational demonstration.
+      Predictions are not clinically validated and must not
+      be interpreted as a medical diagnosis.
+    </p>
+  </section>
+
+  
+<section class="history" style="margin-top:24px;">
+  <h2>Feature Importance Analysis</h2>
+
+  <p style="margin-bottom:20px; color:#778196;">
+    Relative feature importance from the previously
+    inspected Random Forest model.
+  </p>
+
+  <div style="height:350px;">
+    <canvas id="featureChart"></canvas>
+  </div>
+
+  <p class="note">
+    These values represent global model importance,
+    not causal relationships or individual explanations.
+  </p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const canvas = document.getElementById("featureChart");
+
+  if (!canvas || typeof Chart === "undefined") {
+    if (canvas) {
+      canvas.replaceWith(
+        document.createTextNode(
+          "Chart unavailable. Check your internet connection."
+        )
+      );
+    }
+    return;
+  }
+
+  new Chart(canvas, {
+    type: "bar",
+    data: {
+      labels: [
+        "Stress", "Mood", "Sleep", "Academic Pressure",
+        "Satisfaction", "Social Interaction",
+        "Study Hours", "Physical Activity", "Age"
+      ],
+      datasets: [{
+        label: "Feature Importance (%)",
+        data: [22.4, 17.7, 17.1, 13.4, 7.8, 7.5, 5.7, 5.3, 3.0],
+        backgroundColor: "#655df5",
+        borderRadius: 5
+      }]
+    },
+    options: {
+      indexAxis: "y",
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: {
+          beginAtZero: true,
+          max: 25,
+          title: {
+            display: true,
+            text: "Relative Importance (%)"
+          }
+        }
+      }
+    }
+  });
+});
+</script>
+
+<section class="factors" style="margin-top:24px;">
+  <h2>Your Assessment Factors</h2>
+
+  <p style="color:#778196; margin-bottom:20px;">
+    This chart shows your questionnaire responses.
+    It is not a medical risk assessment.
+  </p>
+
+  <div style="position:relative; height:350px;">
+    <canvas id="assessmentChart"></canvas>
+  </div>
+</section>
+
+  <div class="actions center">
+    <a href="index.html" class="secondary-btn">Back Home</a>
+    <a href="assessment.html" class="primary-btn">
+      Start Assessment
+    </a>
+  </div>
+
+</main>
+
+<footer>Mental Health Score Predictor Using Machine Learning</footer>
+
+</body>
+</html>

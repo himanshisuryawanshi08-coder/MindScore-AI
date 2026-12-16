@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | MindScore AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="logo">Mind<span>Score</span> AI</a>
+  <a href="index.html" class="back">← Home</a>
+</header>
+
+<main class="dashboard">
+  <div class="dashboard-head">
+    <div>
+      <p class="eyebrow">DASHBOARD</p>
+      <h1>Mental health overview</h1>
+    </div>
+    <a href="assessment.html" class="primary-btn">New Assessment</a>
+  </div>
+
+  <section class="stats">
+    <div>
+      <span>Latest score</span>
+      <strong id="latestScore">--</strong>
+      <small id="latestCategory">No prediction yet</small>
+    </div>
+
+    <div>
+      <span>Total assessments</span>
+      <strong id="count">0</strong>
+      <small>Saved locally in this demo</small>
+    </div>
+
+    <div>
+      <span>Model status</span>
+      <strong>Demo</strong>
+      <small>ML model integration pending</small>
+    </div>
+  </section>
+
+  <section class="history">
+    <h2>Prediction history</h2>
+    <div id="history"></div>
+  </section>
+</main>
+
+<footer>Mental Health Score Predictor Using Machine Learning</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
